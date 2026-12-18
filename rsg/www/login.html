@@ -1,0 +1,412 @@
+{% extends "frappe/www/login.html" %}
+
+{% block head_include %}
+{{ super() }}
+
+<style>
+/* =====================================================
+   RSG ERP SYSTEM - CUSTOM LOGIN PAGE
+   Split layout: brand panel (left) + form card (right)
+   Mobile / Tablet / Laptop / Desktop responsive
+===================================================== */
+
+:root {
+    --rsg-primary: #2563eb;
+    --rsg-primary-dark: #1d4ed8;
+    --rsg-navy: #0b1b4a;
+    --rsg-ink: #0f172a;
+    --rsg-muted: #64748b;
+    --rsg-border: #dbe3ee;
+    --rsg-panel-w: 48%;
+}
+
+html, body {
+    min-height: 100%;
+}
+
+body {
+    background: #f4f7fc !important;
+    font-family: Inter, "Segoe UI", Roboto, system-ui, sans-serif !important;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Hide default chrome */
+.navbar,
+.web-footer,
+footer.web-footer {
+    display: none !important;
+}
+
+.page-content-wrapper,
+main.container,
+.page_content {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+}
+
+/* Prevent sideways overflow / misaligned card on small screens */
+html, body { overflow-x: hidden; max-width: 100%; }
+#page-login, #page-login .page-content-wrapper, #page-login main.container,
+#page-login .page_content {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+.rsg-brand, section.for-login, section.for-email-login, section.for-signup,
+section.for-forgot, section.for-login-with-email-link, .login-content,
+.login-content * { box-sizing: border-box; }
+.login-content form, .login-content .page-card-body,
+.login-content .page-card-actions { width: 100%; min-width: 0; }
+.login-content .email-field, .login-content .password-field { width: 100%; position: relative; }
+.login-content .password-field .toggle-password {
+    position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+}
+
+/* ---------- Brand panel ---------- */
+.rsg-brand {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: var(--rsg-panel-w);
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 40px;
+    padding: 56px 64px;
+    color: #fff;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 15% 12%, rgba(96, 165, 250, .45) 0, transparent 40%),
+        radial-gradient(circle at 90% 95%, rgba(99, 102, 241, .5) 0, transparent 45%),
+        linear-gradient(145deg, #0b1b4a 0%, #1e3a8a 55%, #2563eb 100%);
+}
+
+/* decorative circles */
+.rsg-brand::before,
+.rsg-brand::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, .14);
+    pointer-events: none;
+}
+.rsg-brand::before { width: 520px; height: 520px; right: -200px; top: -160px; }
+.rsg-brand::after  { width: 380px; height: 380px; left: -140px; bottom: -140px; background: rgba(255,255,255,.04); }
+
+.rsg-brand > * { position: relative; z-index: 2; }
+
+.rsg-brand-logo {
+    display: inline-flex;
+    align-items: center;
+    background: transparent;
+    padding: 0;
+    margin-bottom: 22px;
+}
+.rsg-brand-logo img {
+    height: 56px;
+    width: auto;
+    max-width: 180px;
+    object-fit: contain;
+    display: block;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+}
+
+.rsg-brand-main h1 {
+    margin: 0 0 14px;
+    font-size: clamp(32px, 3.4vw, 48px);
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    color: #fff;
+}
+.rsg-brand-main h1 span {
+    display: block;
+    color: #93c5fd;
+}
+.rsg-brand-main p {
+    margin: 0 0 30px;
+    max-width: 440px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, .8);
+}
+
+.rsg-features {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+}
+.rsg-features li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, .92);
+}
+.rsg-features li::before {
+    content: "";
+    flex: 0 0 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .16)
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E")
+        center / 12px no-repeat;
+}
+
+
+.rsg-brand-foot {
+    position: absolute !important;
+    left: 64px;
+    bottom: 32px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, .6);
+}
+
+/* ---------- Form side ---------- */
+section.for-login,
+section.for-email-login,
+section.for-signup,
+section.for-forgot,
+section.for-login-with-email-link {
+    margin-left: var(--rsg-panel-w);
+    min-height: 100vh;
+    padding: 40px 32px;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+}
+
+/* Frappe's JS toggles display:none; centre only when visible */
+section.for-login:not([style*="display: none"]),
+section.for-email-login:not([style*="display: none"]),
+section.for-signup:not([style*="display: none"]),
+section.for-forgot:not([style*="display: none"]),
+section.for-login-with-email-link:not([style*="display: none"]) {
+    display: flex;
+}
+
+/* Card */
+.login-content {
+    width: 100%;
+    max-width: 440px !important;
+    margin: 0 auto;
+    padding: 44px 40px !important;
+    background: #fff !important;
+    border: 1px solid #e8edf5 !important;
+    border-radius: 20px !important;
+    box-shadow: 0 24px 60px -12px rgba(15, 23, 42, .14);
+    animation: rsgFade .5s ease both;
+    height: auto;
+    min-height: 0 !important;
+    flex: 0 0 auto;
+    align-self: center;
+}
+
+@keyframes rsgFade {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* Card header: logo is shown in the brand panel, so hide on desktop */
+.page-card-head {
+    align-items: flex-start !important;
+    text-align: left !important;
+    margin-bottom: 6px;
+}
+.page-card-head .app-logo {
+    display: none !important;
+}
+.page-card-head h4 {
+    color: var(--rsg-ink) !important;
+    font-size: 30px !important;
+    font-weight: 800 !important;
+    letter-spacing: -.02em;
+}
+.page-card-subtitle {
+    color: var(--rsg-muted) !important;
+    font-size: 15px !important;
+}
+
+/* Labels */
+.login-content label {
+    color: #334155 !important;
+    font-weight: 600 !important;
+    font-size: 13.5px !important;
+}
+
+/* Inputs */
+.login-content .form-control {
+    height: 50px !important;
+    border: 1.5px solid var(--rsg-border) !important;
+    border-radius: 12px !important;
+    padding: 12px 16px !important;
+    background: #f8fafc !important;
+    color: var(--rsg-ink) !important;
+    font-size: 15px !important;
+    box-shadow: none !important;
+    transition: border-color .2s, box-shadow .2s, background .2s;
+}
+.login-content .form-control::placeholder { color: #a0aec0; }
+.login-content .form-control:hover { border-color: #b9c6d8 !important; }
+.login-content .form-control:focus {
+    background: #fff !important;
+    border-color: var(--rsg-primary) !important;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, .14) !important;
+}
+
+.login-content .password-field .form-control { padding-right: 48px !important; }
+.login-content .toggle-password { cursor: pointer; }
+
+/* Buttons */
+.login-content .es-button {
+    height: 50px;
+    border-radius: 12px !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform .15s, box-shadow .2s, background .2s;
+}
+.login-content .es-button[data-variant="solid"] {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
+    color: #fff !important;
+    border: none !important;
+    box-shadow: 0 10px 22px -6px rgba(37, 99, 235, .55);
+}
+.login-content .es-button[data-variant="solid"]:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 26px -6px rgba(37, 99, 235, .6);
+}
+.login-content .es-button[data-variant="solid"]:active { transform: none; }
+.login-content .es-button[disabled] { opacity: .6; box-shadow: none; }
+
+.login-content .btn-login-option {
+    background: #fff !important;
+    color: #334155 !important;
+    border: 1.5px solid var(--rsg-border) !important;
+}
+.login-content .btn-login-option:hover { background: #f1f5f9 !important; }
+
+/* Links */
+.login-content a { text-decoration: none !important; }
+.login-content a[href="#forgot"],
+.login-content a[href="#signup"],
+.login-content a[href="#login"] {
+    color: var(--rsg-primary) !important;
+    font-weight: 600;
+}
+.login-content a[href="#forgot"]:hover,
+.login-content a[href="#signup"]:hover,
+.login-content a[href="#login"]:hover { color: var(--rsg-primary-dark) !important; }
+
+.field-error { color: #dc2626 !important; font-size: 12.5px !important; }
+
+/* ---------- Laptop (<= 1200px) ---------- */
+@media (max-width: 1200px) {
+    :root { --rsg-panel-w: 44%; }
+    .rsg-brand { padding: 44px 44px; }
+}
+
+/* ---------- Tablet (<= 992px): stacked layout ---------- */
+@media (max-width: 992px) {
+    :root { --rsg-panel-w: 0px; }
+
+    .rsg-brand {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        padding: 36px 32px 40px;
+        gap: 18px;
+        text-align: center;
+        align-items: center;
+    }
+    .rsg-brand-logo { display: flex; justify-content: center; margin-bottom: 12px; }
+    .rsg-brand-main h1 { font-size: 32px; }
+    .rsg-brand-main p { margin: 0 auto; max-width: 520px; }
+    .rsg-features, .rsg-brand-foot { display: none; }
+
+    section.for-login,
+    section.for-email-login,
+    section.for-signup,
+    section.for-forgot,
+    section.for-login-with-email-link {
+        margin-left: 0;
+        min-height: 0;
+        padding: 32px 24px 48px;
+        align-items: flex-start;
+    }
+    .login-content {
+        margin-top: 0;
+        max-width: 520px !important;
+    }
+}
+
+/* ---------- Mobile (<= 576px) ---------- */
+@media (max-width: 576px) {
+    .rsg-brand { padding: 28px 20px 28px; gap: 14px; }
+    .rsg-brand-logo img { height: 44px; }
+    .rsg-brand-main h1 { font-size: 26px; }
+    .rsg-brand-main p { font-size: 14px; margin: 0 auto; }
+
+    section.for-login,
+    section.for-email-login,
+    section.for-signup,
+    section.for-forgot,
+    section.for-login-with-email-link { padding: 20px 14px 28px; }
+
+    .rsg-brand-main p, .rsg-brand-main h1 span + * { display: none; }
+    .rsg-brand-main h1 { margin: 0; }
+    .login-content {
+        margin: 0 auto !important;
+        gap: 16px !important;
+        padding: 28px 20px !important;
+        border-radius: 16px !important;
+    }
+    .page-card-head h4 { font-size: 24px !important; }
+    .page-card-subtitle { font-size: 14px !important; }
+    .login-content .form-control,
+    .login-content .es-button { height: 48px; }
+    /* 16px prevents iOS zoom on focus */
+    .login-content .form-control { font-size: 16px !important; }
+}
+
+/* Short landscape screens */
+@media (max-height: 560px) and (min-width: 993px) {
+    .rsg-brand-main p, .rsg-features { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .login-content { animation: none; }
+}
+</style>
+{% endblock %}
+
+{% block page_content %}
+<div class="rsg-brand">
+    <div class="rsg-brand-main">
+        <div class="rsg-brand-logo">
+            <img src="/assets/rsg/images/rsg-logo.png" alt="RSG" onerror="this.parentNode.style.display='none'">
+        </div>
+
+        <h1>RSG <span>ERP System</span></h1>
+        <p>One powerful platform to manage your business — simple, secure and built for growth.</p>
+        <ul class="rsg-features">
+            <li>Complete business management in one place</li>
+            <li>Real-time reports and insights</li>
+            <li>Secure, role-based access</li>
+        </ul>
+    </div>
+
+    <div class="rsg-brand-foot">&copy; RSG ERP System. All rights reserved.</div>
+</div>
+
+{{ super() }}
+{% endblock %}

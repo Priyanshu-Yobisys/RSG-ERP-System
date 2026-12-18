@@ -15,15 +15,21 @@ use_json_request_body = True
 # required_apps = []
 
 # Each item in the list will be shown as an app in the apps page
-# add_to_apps_screen = [
-# 	{
-# 		"name": "rsg",
-# 		"logo": "/assets/rsg/logo.png",
-# 		"title": "Rsg",
-# 		"route": "/rsg",
-# 		"has_permission": "rsg.api.permission.has_app_permission",
-# 	}
-# ]
+    # add_to_apps_screen = [
+    # 	{
+    # 		"name": "rsg",
+    # 		"logo": "/public/rsg-logo.png",
+    # 		"title": "Rsg",
+    # 		"route": "/rsg",
+    # 		"has_permission": "rsg.api.permission.has_app_permission",
+    # 	}
+    # ]
+app_license = "mit"
+
+# app_logo_url = "/assets/rsg/images/rsg-logo.png"
+app_logo_url = "/assets/rsg/images/rsg-logo.png"
+
+extend_bootinfo = ["rsg.boot.set_app_logos"]
 
 # The dock, the rail down the left of the desk, is a document rather than a hook. Author it in
 # Manage Dock on a developer-mode site and press Export to App, and it is written to
@@ -39,7 +45,7 @@ use_json_request_body = True
 
 # include js, css files in header of desk.html
 # app_include_css = "/assets/rsg/css/rsg.css"
-# app_include_js = "/assets/rsg/js/rsg.js"
+app_include_js = "/assets/rsg/js/mobile_navigation.js"
 
 # include js, css files in header of web template
 # web_include_css = "/assets/rsg/css/rsg.css"

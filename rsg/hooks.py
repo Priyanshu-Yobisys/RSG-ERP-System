@@ -48,6 +48,7 @@ extend_bootinfo = ["rsg.boot.set_app_logos"]
 app_include_js = [
 	"/assets/rsg/js/mobile_navigation.js",
 	"/assets/rsg/js/hide_documentation.js",
+	"/assets/rsg/js/hide_onboarding_video.js",
 ]
 
 # include js, css files in header of web template

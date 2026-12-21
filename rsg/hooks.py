@@ -45,7 +45,10 @@ extend_bootinfo = ["rsg.boot.set_app_logos"]
 
 # include js, css files in header of desk.html
 # app_include_css = "/assets/rsg/css/rsg.css"
-app_include_js = "/assets/rsg/js/mobile_navigation.js"
+app_include_js = [
+	"/assets/rsg/js/mobile_navigation.js",
+	"/assets/rsg/js/hide_documentation.js",
+]
 
 # include js, css files in header of web template
 # web_include_css = "/assets/rsg/css/rsg.css"
@@ -313,3 +316,16 @@ require_type_annotated_api_methods = True
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+<<<<<<< Updated upstream
+=======
+
+# Fixtures
+# --------
+fixtures = [
+	{"dt": "User", "filters": [["name", "in", ["8m6bgp2qrb"]]]},
+	{"dt": "Website Settings"},
+	{"dt": "Navbar Settings"},
+	{"dt": "System Settings"},
+	{"dt": "Company", "filters": [["name", "in", ["RSG System"]]]},
+]
+>>>>>>> Stashed changes

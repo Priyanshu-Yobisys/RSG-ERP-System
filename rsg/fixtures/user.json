@@ -1,0 +1,254 @@
+[
+ {
+  "active_sessions": [],
+  "allowed_in_mentions": 1,
+  "api_key": null,
+  "api_secret": null,
+  "bio": null,
+  "birth_date": null,
+  "block_modules": [],
+  "bulk_actions": 1,
+  "bypass_restrict_ip_check_if_2fa_enabled": 0,
+  "code_editor_type": "vscode",
+  "dashboard": 1,
+  "default_app": "",
+  "default_workspace": null,
+  "defaults": [],
+  "desk_theme": "Light",
+  "dock_mode": "Pinned",
+  "docstatus": 0,
+  "doctype": "User",
+  "document_follow_frequency": "Daily",
+  "document_follow_notify": 0,
+  "email": "system.manager@yopmail.com",
+  "email_signature": null,
+  "enabled": 1,
+  "first_name": "System Manager",
+  "follow_assigned_documents": 0,
+  "follow_commented_documents": 0,
+  "follow_created_documents": 0,
+  "follow_liked_documents": 0,
+  "follow_shared_documents": 0,
+  "form_navigation_buttons": 1,
+  "form_sidebar": 1,
+  "full_name": "System Manager",
+  "gender": null,
+  "home_settings": null,
+  "interest": null,
+  "language": "en",
+  "last_active": "2026-12-21 15:39:27.546594",
+  "last_ip": "172.19.0.1",
+  "last_known_versions": null,
+  "last_login": "2026-12-21 15:39:27.546594",
+  "last_name": null,
+  "last_password_reset_date": "2026-12-21",
+  "last_reset_password_key_generated_on": "2026-12-18 13:38:00.914881",
+  "location": null,
+  "login_after": 0,
+  "login_before": 0,
+  "logout_all_sessions": 1,
+  "middle_name": null,
+  "mobile_no": null,
+  "modified": "2026-12-21 15:39:09.655597",
+  "module_profile": null,
+  "mute_sounds": 0,
+  "name": "8m6bgp2qrb",
+  "new_password": "",
+  "notifications": 1,
+  "onboarding_status": "{}",
+  "phone": null,
+  "redirect_url": null,
+  "report_split_view": 1,
+  "reset_password_key": "52302282a588d704905b5619215ef9df0a110a05a13698df39c3453076f0e898",
+  "restrict_ip": null,
+  "role_profile_name": null,
+  "role_profiles": [],
+  "roles": [
+   {
+    "role": "System Manager"
+   },
+   {
+    "role": "Academics User"
+   },
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Analytics"
+   },
+   {
+    "role": "Auditor"
+   },
+   {
+    "role": "Customer"
+   },
+   {
+    "role": "Dashboard Manager"
+   },
+   {
+    "role": "Delivery Manager"
+   },
+   {
+    "role": "Delivery User"
+   },
+   {
+    "role": "Expense Approver"
+   },
+   {
+    "role": "Fleet Manager"
+   },
+   {
+    "role": "Flow User"
+   },
+   {
+    "role": "Fulfillment User"
+   },
+   {
+    "role": "HR Manager"
+   },
+   {
+    "role": "HR User"
+   },
+   {
+    "role": "Inbox User"
+   },
+   {
+    "role": "Interviewer"
+   },
+   {
+    "role": "Item Manager"
+   },
+   {
+    "role": "Knowledge Base Contributor"
+   },
+   {
+    "role": "Knowledge Base Editor"
+   },
+   {
+    "role": "Leave Approver"
+   },
+   {
+    "role": "Maintenance Manager"
+   },
+   {
+    "role": "Maintenance User"
+   },
+   {
+    "role": "Manager"
+   },
+   {
+    "role": "Manufacturing Manager"
+   },
+   {
+    "role": "Manufacturing User"
+   },
+   {
+    "role": "Marketing Manager"
+   },
+   {
+    "role": "Newsletter Manager"
+   },
+   {
+    "role": "NGO Admin"
+   },
+   {
+    "role": "Partner NGO"
+   },
+   {
+    "role": "Preboarding Candidate"
+   },
+   {
+    "role": "Prepared Report User"
+   },
+   {
+    "role": "Projects Manager"
+   },
+   {
+    "role": "Projects User"
+   },
+   {
+    "role": "Purchase Manager"
+   },
+   {
+    "role": "Purchase Master Manager"
+   },
+   {
+    "role": "Purchase User"
+   },
+   {
+    "role": "Quality Manager"
+   },
+   {
+    "role": "Report Manager"
+   },
+   {
+    "role": "Sales Manager"
+   },
+   {
+    "role": "Sales Master Manager"
+   },
+   {
+    "role": "Sales User"
+   },
+   {
+    "role": "Script Manager"
+   },
+   {
+    "role": "Shop Floor Manager"
+   },
+   {
+    "role": "Shop Floor User"
+   },
+   {
+    "role": "Stock Manager"
+   },
+   {
+    "role": "Stock User"
+   },
+   {
+    "role": "Studio User"
+   },
+   {
+    "role": "Supplier"
+   },
+   {
+    "role": "Support Team"
+   },
+   {
+    "role": "Translator"
+   },
+   {
+    "role": "Website Manager"
+   },
+   {
+    "role": "Workspace Manager"
+   }
+  ],
+  "search_bar": 1,
+  "send_me_a_copy": 0,
+  "send_read_receipt": 0,
+  "send_welcome_email": 1,
+  "show_absolute_datetime_in_timeline": 0,
+  "show_my_space": 0,
+  "simultaneous_sessions": 2,
+  "social_logins": [
+   {
+    "provider": "frappe",
+    "userid": "ba86c28b84e99ffb1812aca48cc48f56d286429",
+    "username": null
+   }
+  ],
+  "thread_notify": 1,
+  "time_zone": "Asia/Kolkata",
+  "timeline": 1,
+  "unsubscribed": 0,
+  "user_emails": [],
+  "user_image": null,
+  "user_type": "System User",
+  "username": "system_manager",
+  "view_switcher": 1
+ }
+]

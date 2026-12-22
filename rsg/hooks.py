@@ -323,5 +323,4 @@ fixtures = [
 	{"dt": "User", "filters": [["name", "in", ["8m6bgp2qrb"]]]},
 	{"dt": "Website Settings"},
 	{"dt": "Navbar Settings"},
-	{"dt": "Company", "filters": [["name", "in", ["RSG System"]]]},
 ]

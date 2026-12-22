@@ -103,8 +103,8 @@ body.dark {
   width: 60px;
   height: 60px;
   background: var(--rsg-blue-lt);
-  border: 1.5px solid var(--rsg-border);
-  border-radius: 14px;
+  /* border: 1.5px solid var(--rsg-border); */
+  /* border-radius: 14px; */
   display: flex;
   align-items: center;
   justify-content: center;

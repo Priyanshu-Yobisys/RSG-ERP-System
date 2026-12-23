@@ -320,7 +320,6 @@ require_type_annotated_api_methods = True
 # Fixtures
 # --------
 fixtures = [
-	{"dt": "User", "filters": [["name", "in", ["8m6bgp2qrb"]]]},
 	{"dt": "Website Settings"},
 	{"dt": "Navbar Settings"},
 ]

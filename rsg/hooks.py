@@ -9,6 +9,14 @@ app_license = "mit"
 # bodies instead of form-encoded, per-key JSON-stringified values.
 use_json_request_body = True
 
+website_redirects = [
+    {
+        "source": "/rsg",
+        "target": "desk/rsg-dashboard",
+        "status_code": 302,
+    }
+]
+
 # Apps
 # ------------------
 

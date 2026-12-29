@@ -1,0 +1,15 @@
+/* RSG: the sidebar header has no menu next to a dock (see dock_navigation.js). */
+@media (min-width: 768px) {
+	.dock:not(.hidden) ~ .body-sidebar-container .sidebar-header {
+		cursor: default;
+	}
+
+	.dock:not(.hidden) ~ .body-sidebar-container .sidebar-header:hover,
+	.dock:not(.hidden) ~ .body-sidebar-container .sidebar-header.hover {
+		background: none;
+	}
+
+	.dock:not(.hidden) ~ .body-sidebar-container .sidebar-header .drop-icon {
+		display: none;
+	}
+}

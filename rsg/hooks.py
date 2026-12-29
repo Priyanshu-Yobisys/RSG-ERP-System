@@ -53,10 +53,17 @@ extend_bootinfo = ["rsg.boot.set_app_logos"]
 
 # include js, css files in header of desk.html
 # app_include_css = "/assets/rsg/css/rsg.css"
+app_include_css = [
+	"/assets/rsg/css/dock_navigation.css",
+	"/assets/rsg/css/hide_flow.css",
+]
 app_include_js = [
 	"/assets/rsg/js/mobile_navigation.js",
 	"/assets/rsg/js/hide_documentation.js",
 	"/assets/rsg/js/hide_onboarding_video.js",
+	"/assets/rsg/js/dock_navigation.js",
+	"/assets/rsg/js/hide_flow.js",
+	"/assets/rsg/js/user_menu.js",
 ]
 
 # include js, css files in header of web template

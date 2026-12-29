@@ -1,0 +1,4 @@
+/* RSG: the Flow panel stays hidden (see hide_flow.js). */
+flow-launcher {
+	display: none !important;
+}

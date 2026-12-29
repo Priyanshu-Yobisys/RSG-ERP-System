@@ -1,0 +1,18 @@
+/* RSG: hide menus and view controls from the RSG role (see rsg_role.js).
+   This only hides buttons; what the user may do is decided by role permissions. */
+
+/* Chart and number card "..." menus, the "List View" switcher and the sort control. */
+html.rsg-role .chart-menu,
+html.rsg-role .card-actions,
+html.rsg-role .page-head .view-switcher,
+html.rsg-role .sort-selector {
+	display: none !important;
+}
+
+/* The page "..." menu. Only on wide screens: on narrower ones Frappe moves a form's
+   own buttons into this menu, and hiding it would make them unreachable. */
+@media (min-width: 1200px) {
+	html.rsg-role .page-head .menu-btn-group {
+		display: none !important;
+	}
+}

@@ -1,8 +1,8 @@
 // RSG: hide the "Documentation" button from list views (empty state + "..." menu)
-// for users who have the System Manager role.
+// for users who have the RSG role.
 (function () {
 	function applies() {
-		return frappe.user && frappe.user.has_role("System Manager");
+		return !!window.rsg?.applies();
 	}
 
 	// The button is built from meta.documentation, so blank it while Frappe renders.

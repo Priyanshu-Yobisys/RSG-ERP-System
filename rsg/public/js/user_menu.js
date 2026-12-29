@@ -2,7 +2,7 @@
 // Profile tab in "My Settings".
 // If Frappe changes these internals, each patch does nothing and Desk keeps its default.
 (function () {
-	if (!window.frappe?.ui) return;
+	if (!window.frappe?.ui || !window.rsg?.applies()) return;
 
 	const sidebar = frappe.ui.Sidebar?.prototype;
 	if (sidebar?.user_menu_options) {

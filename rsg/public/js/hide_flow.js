@@ -1,6 +1,8 @@
 // RSG: turn off the Flow AI assistant on Desk: its dock / sidebar icon, its side panel
 // and the Cmd/Ctrl+I shortcut. Runs before Frappe's deferred flow_launcher script.
 (function () {
+	if (!window.rsg?.applies()) return;
+
 	// Both the dock and the sidebar ask this before drawing the Flow button.
 	if (window.frappe?.flow) frappe.flow.can_offer = () => false;
 

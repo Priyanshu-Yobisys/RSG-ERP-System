@@ -2,6 +2,8 @@
 // and the sidebar header (e.g. "Build") no longer opens its menu.
 // Apps without a dock keep the header menu, as it is their only module/app switcher.
 (function () {
+	if (!window.rsg?.applies()) return;
+
 	const DASHBOARD = "/desk/rsg-dashboard";
 
 	// Users without access to the dashboard page keep Frappe's default logo link.

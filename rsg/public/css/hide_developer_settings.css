@@ -1,0 +1,4 @@
+/* RSG: no settings button in the notifications panel for the RSG role (see rsg_role.js). */
+html.rsg-role .notification-settings {
+	display: none !important;
+}

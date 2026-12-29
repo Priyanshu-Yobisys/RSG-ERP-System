@@ -37,7 +37,7 @@ app_license = "mit"
 # app_logo_url = "/assets/rsg/images/rsg-logo.png"
 app_logo_url = "/assets/rsg/images/rsg-logo.png"
 
-extend_bootinfo = ["rsg.boot.set_app_logos"]
+extend_bootinfo = ["rsg.boot.set_app_logos", "rsg.boot.set_rsg_dock"]
 
 # The dock, the rail down the left of the desk, is a document rather than a hook. Author it in
 # Manage Dock on a developer-mode site and press Export to App, and it is written to
@@ -53,18 +53,26 @@ extend_bootinfo = ["rsg.boot.set_app_logos"]
 
 # include js, css files in header of desk.html
 # app_include_css = "/assets/rsg/css/rsg.css"
+# Desk customizations for the "RSG" role; rsg_role.js must stay first.
+# Raise ?v= when one of these files changes, so that browsers drop their cached copy.
 app_include_css = [
-	"/assets/rsg/css/dock_navigation.css",
-	"/assets/rsg/css/hide_flow.css",
+	"/assets/rsg/css/dock_navigation.css?v=2",
+	"/assets/rsg/css/hide_flow.css?v=2",
+	"/assets/rsg/css/hide_developer_settings.css?v=2",
+	"/assets/rsg/css/hide_page_menus.css?v=2",
 ]
 app_include_js = [
-	"/assets/rsg/js/mobile_navigation.js",
-	"/assets/rsg/js/hide_documentation.js",
-	"/assets/rsg/js/hide_onboarding_video.js",
-	"/assets/rsg/js/dock_navigation.js",
-	"/assets/rsg/js/hide_flow.js",
-	"/assets/rsg/js/user_menu.js",
+	"/assets/rsg/js/rsg_role.js?v=2",
+	"/assets/rsg/js/mobile_navigation.js?v=2",
+	"/assets/rsg/js/hide_documentation.js?v=2",
+	"/assets/rsg/js/hide_onboarding_video.js?v=2",
+	"/assets/rsg/js/dock_navigation.js?v=2",
+	"/assets/rsg/js/hide_flow.js?v=2",
+	"/assets/rsg/js/user_menu.js?v=2",
 ]
+
+# Gives the "RSG" role its permissions on new sites; existing sites get them from a patch.
+after_app_install = "rsg.setup.rsg_role.setup"
 
 # include js, css files in header of web template
 # web_include_css = "/assets/rsg/css/rsg.css"

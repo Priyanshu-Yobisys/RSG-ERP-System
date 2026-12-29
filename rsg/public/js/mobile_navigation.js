@@ -1,17 +1,12 @@
-// RSG: on the phone bottom bar, the Home tab of a System Manager opens the RSG Dashboard.
-// Administrator and every other role keep Frappe's default (/desk). Desktop is untouched
+// RSG: on the phone bottom bar, the Home tab of an RSG user opens the RSG Dashboard.
+// Administrator and users without the RSG role keep Frappe's default (/desk). Desktop is untouched
 // (the bottom bar only exists below 768px). Search / Notifications / Profile are not touched.
 (function () {
 	const DASHBOARD = "/desk/rsg-dashboard";
 	const DASHBOARD_ROUTE = "rsg-dashboard";
 
 	function applies() {
-		return (
-			frappe.session &&
-			frappe.session.user !== "Administrator" &&
-			frappe.user &&
-			frappe.user.has_role("System Manager")
-		);
+		return !!window.rsg?.applies();
 	}
 
 	// The Home tab is the bar item that points at plain /desk.

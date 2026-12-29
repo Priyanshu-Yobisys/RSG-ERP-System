@@ -1,8 +1,8 @@
 // RSG: hide the YouTube intro video of the onboarding steps on module home pages
-// (Buying, Accounting, Stock, Manufacturing ...) for users who have the System Manager role.
+// (Buying, Accounting, Stock, Manufacturing ...) for users who have the RSG role.
 (function () {
 	function applies() {
-		return frappe.user && frappe.user.has_role("System Manager");
+		return !!window.rsg?.applies();
 	}
 
 	// The video is built from step.intro_video_url, so blank it while the step opens.
